@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Squintproof</title>
+<meta name="description" content="Drop in a game screenshot and see which text is too small, too faint, lost to colour-blind players or hidden by a phone camera. The picture stays on your device.">
+<style>
+/* The look comes from the opticians' red and green test: black letters on two coloured halves. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101211);--ink:light-dark(#101211,#f3f5f2);--soft:light-dark(#4b524e,#b4bcb6);--line:light-dark(#101211,#7d8780);
+--red:#ff6b57;--green:#4fc878;--on:#101211;--panel:light-dark(#f1f3ef,#1c201e);--likely:light-dark(#c4210c,#ff8370);--maybe:light-dark(#0b6b34,#66d68c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+button,select,.pick{font:inherit;color:inherit;min-height:44px;border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible,.pick:focus-within{outline:3px solid var(--likely);outline-offset:2px}
+header{background:linear-gradient(90deg,var(--red) 50%,var(--green) 50%);color:var(--on)}
+header>div{max-width:1320px;margin:auto;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+h1{font-weight:800;line-height:1;white-space:nowrap;letter-spacing:.02em;font-size:clamp(30px,6.4vw,60px)}
+h1 span:nth-child(1){font-size:1em}h1 span:nth-child(2){font-size:.8em}h1 span:nth-child(3){font-size:.62em}h1 span:nth-child(4){font-size:.46em}
+header p{grid-column:1/-1;font-weight:500;background:#fff;padding:8px 12px;border-radius:6px;max-width:80ch}
+#lang{background:#fff;color:var(--on);border-color:var(--on)}
+main{max-width:1320px;margin:auto;padding:16px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px 24px;align-items:start}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.controls label:not(.pick){display:grid;gap:2px;font-weight:600;font-size:14px}
+select{font-weight:400;max-width:100%}
+.pick{display:inline-flex;align-items:center;background:var(--ink);color:var(--bg);font-weight:700;position:relative;overflow:hidden}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.hint{color:var(--soft);font-size:14px;flex:1 1 180px;align-self:center}
+#stage{position:relative;background:var(--panel);display:grid;justify-items:center;min-height:180px}
+#frame{position:relative;width:100%}
+#stage.tall #frame{width:min(100%,46vh)}
+#stage.over{outline:4px dashed var(--likely);outline-offset:4px}
+#picture{display:block;width:100%;height:auto}
+#marks{position:absolute;inset:0;width:100%;height:100%}
+#stage.drawing #marks{cursor:crosshair;touch-action:none}
+#marks rect{fill:none;vector-effect:non-scaling-stroke}
+#marks .text{stroke:#fff;stroke-width:1;stroke-dasharray:2 2;mix-blend-mode:difference}
+#marks .mark{stroke-width:4;pointer-events:all;cursor:pointer;fill:transparent}
+#marks .likely{stroke:#ff5a44}#marks .maybe{stroke:#4fe08a}#marks .unsure{stroke:#fff}
+#marks .mark.likely{stroke-dasharray:none}#marks .mark.maybe{stroke-dasharray:10 5}
+#marks .chosen{stroke-width:8}
+#marks .safe{stroke:#fff;stroke-width:2;stroke-dasharray:8 6;mix-blend-mode:difference}
+#marks .hole{fill:#000;stroke:#fff;stroke-width:1.5}
+#marks .mine{stroke:#fff;stroke-width:2;fill:#fff3}
+.small{color:var(--soft);font-size:14px;margin-top:8px}
+#note{background:var(--red);color:var(--on);padding:10px 14px;border-radius:6px;font-weight:600}
+h2{font-size:28px;line-height:1.15}
+#results li{border-top:2px solid var(--line);padding:4px 0 10px;display:grid;justify-items:start}
+.finding{display:grid;gap:4px;width:100%;text-align:left;border:0;border-radius:0;padding:10px 0 6px;background:none}
+.finding[aria-pressed=true]{background:var(--panel);box-shadow:-10px 0 0 var(--panel),10px 0 0 var(--panel)}
+.head{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;align-items:baseline}
+.head strong{font-size:18px}
+.sure{font-weight:700;font-size:14px;white-space:nowrap}
+.likely .sure{color:var(--likely)}.maybe .sure{color:var(--maybe)}.unsure .sure{color:var(--soft)}
+.words{overflow-wrap:anywhere}.doubt{color:var(--soft);font-size:14px}
+.hide{border-width:1px;padding:4px 10px;font-size:14px}
+summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer;border-top:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#found{margin:6px 0 14px;color:var(--soft)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}.controls{grid-column:1/-1}#stage.tall #frame{width:min(100%,38vh + 60px)}}
+</style>
+</head>
+<body>
+<header><div>
+<h1 aria-label="Squintproof"><span>SQU</span><span>INT</span><span>PRO</span><span>OF</span></h1>
+<button id="lang" type="button" data-w="other"></button>
+<p data-w="lead"></p>
+</div></header>
+<main>
+<div class="controls">
+<label class="pick"><span data-w="pick"></span><input id="file" type="file" accept="image/*"></label>
+<label><span data-w="where"></span><select id="where"></select></label>
+<label><span data-w="eyes"></span><select id="eyes"></select></label>
+<button id="draw" type="button" aria-pressed="false"></button>
+<span class="hint" data-w="drop"></span>
+</div>
+<section>
+<div id="stage"><div id="frame"><canvas id="picture" width="16" height="9"></canvas><svg id="marks" aria-hidden="true"></svg></div></div>
+<p class="small" id="sample" data-w="sample"></p>
+<p class="small" data-w="private"></p>
+</section>
+<section id="results" aria-live="polite">
+<p id="note" role="alert" hidden></p>
+<h2 id="count"></h2>
+<p id="found"></p>
+<ul id="list"></ul>
+<details id="rest" hidden><summary id="rest-name"></summary><ul id="rest-list"></ul></details>
+<div class="row"><button id="copy" type="button" data-w="copy"></button><button id="undo" type="button" data-w="undo" hidden></button></div>
+</section>
+</main>
+<!-- script -->
+</body>
+</html>

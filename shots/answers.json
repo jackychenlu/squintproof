@@ -1,0 +1,403 @@
+{
+ "demo": {
+  "where": "pc",
+  "size": [
+   1280,
+   720
+  ],
+  "problems": [
+   {
+    "kind": "blind-text",
+    "text": "Hull 84/100"
+   },
+   {
+    "kind": "size",
+    "text": "Hold the jump button to float over the gap"
+   },
+   {
+    "kind": "contrast",
+    "text": "Checkpoint reached"
+   },
+   {
+    "kind": "twins",
+    "views": [
+     "deutan"
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "text": "Hull 84/100",
+    "x": 46,
+    "y": 35,
+    "w": 209,
+    "h": 31,
+    "body": 34
+   },
+   {
+    "text": "SCORE 940",
+    "x": 1021,
+    "y": 38,
+    "w": 200,
+    "h": 25,
+    "body": 34
+   },
+   {
+    "text": "Hold the jump button to float over the gap",
+    "x": 480,
+    "y": 411,
+    "w": 230,
+    "h": 12,
+    "body": 11
+   },
+   {
+    "text": "Checkpoint reached",
+    "x": 429,
+    "y": 176,
+    "w": 421,
+    "h": 39,
+    "body": 39
+   }
+  ]
+ },
+ "platformer-good": {
+  "where": "pc",
+  "size": [
+   1920,
+   1080
+  ],
+  "problems": [],
+  "texts": [
+   {
+    "text": "SCORE 01250",
+    "x": 1591,
+    "y": 50,
+    "w": 269,
+    "h": 28,
+    "body": 37
+   },
+   {
+    "text": "Press jump twice",
+    "x": 791,
+    "y": 613,
+    "w": 338,
+    "h": 37,
+    "body": 37
+   },
+   {
+    "text": "Checkpoint reached",
+    "x": 740,
+    "y": 166,
+    "w": 440,
+    "h": 40,
+    "body": 41
+   }
+  ]
+ },
+ "platformer-bad": {
+  "where": "pc",
+  "size": [
+   1920,
+   1080
+  ],
+  "problems": [
+   {
+    "kind": "size",
+    "text": "Press jump twice to reach the ledge"
+   },
+   {
+    "kind": "contrast",
+    "text": "Checkpoint reached"
+   }
+  ],
+  "texts": [
+   {
+    "text": "SCORE 01250",
+    "x": 1591,
+    "y": 50,
+    "w": 269,
+    "h": 28,
+    "body": 37
+   },
+   {
+    "text": "Press jump twice to reach the ledge",
+    "x": 800,
+    "y": 630,
+    "w": 232,
+    "h": 13,
+    "body": 12
+   },
+   {
+    "text": "Checkpoint reached",
+    "x": 1252,
+    "y": 528,
+    "w": 440,
+    "h": 40,
+    "body": 41
+   }
+  ]
+ },
+ "dialogue-good": {
+  "where": "tv",
+  "size": [
+   1920,
+   1080
+  ],
+  "problems": [],
+  "texts": [
+   {
+    "text": "前方危險小心任務",
+    "x": 261,
+    "y": 810,
+    "w": 366,
+    "h": 45,
+    "body": 45
+   },
+   {
+    "text": "任意鍵繼續",
+    "x": 1440,
+    "y": 944,
+    "w": 210,
+    "h": 40,
+    "body": 40
+   }
+  ]
+ },
+ "dialogue-bad": {
+  "where": "tv",
+  "size": [
+   1920,
+   1080
+  ],
+  "problems": [
+   {
+    "kind": "size",
+    "text": "前方危險，鑰匙在城堡的寶箱裡"
+   },
+   {
+    "kind": "contrast",
+    "text": "任意鍵繼續"
+   }
+  ],
+  "texts": [
+   {
+    "text": "前方危險，鑰匙在城堡的寶箱裡",
+    "x": 260,
+    "y": 833,
+    "w": 267,
+    "h": 20,
+    "body": 20
+   },
+   {
+    "text": "任意鍵繼續",
+    "x": 1480,
+    "y": 946,
+    "w": 199,
+    "h": 38,
+    "body": 38
+   }
+  ]
+ },
+ "gems-good": {
+  "where": "pc",
+  "size": [
+   1280,
+   720
+  ],
+  "problems": [],
+  "texts": [
+   {
+    "text": "Match three",
+    "x": 42,
+    "y": 42,
+    "w": 241,
+    "h": 28,
+    "body": 37
+   },
+   {
+    "text": "Moves 12",
+    "x": 1042,
+    "y": 42,
+    "w": 178,
+    "h": 28,
+    "body": 37
+   }
+  ]
+ },
+ "gems-bad": {
+  "where": "pc",
+  "size": [
+   1280,
+   720
+  ],
+  "problems": [
+   {
+    "kind": "twins",
+    "views": [
+     "deutan"
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "text": "Match three",
+    "x": 42,
+    "y": 42,
+    "w": 241,
+    "h": 28,
+    "body": 37
+   },
+   {
+    "text": "Moves 12",
+    "x": 1042,
+    "y": 42,
+    "w": 178,
+    "h": 28,
+    "body": 37
+   }
+  ]
+ },
+ "phone-good": {
+  "where": "iphone-17",
+  "size": [
+   1206,
+   2622
+  ],
+  "problems": [],
+  "texts": [
+   {
+    "text": "Tap to jump",
+    "x": 288,
+    "y": 2079,
+    "w": 628,
+    "h": 102,
+    "body": 102
+   },
+   {
+    "text": "SCORE 940",
+    "x": 324,
+    "y": 289,
+    "w": 555,
+    "h": 72,
+    "body": 93
+   },
+   {
+    "text": "Settings",
+    "x": 82,
+    "y": 2376,
+    "w": 427,
+    "h": 96,
+    "body": 93
+   }
+  ]
+ },
+ "phone-bad": {
+  "where": "iphone-17",
+  "size": [
+   1206,
+   2622
+  ],
+  "problems": [
+   {
+    "kind": "covered",
+    "text": "SCORE 940"
+   },
+   {
+    "kind": "edge",
+    "text": "Settings"
+   }
+  ],
+  "texts": [
+   {
+    "text": "Tap to jump",
+    "x": 288,
+    "y": 2079,
+    "w": 628,
+    "h": 102,
+    "body": 102
+   },
+   {
+    "text": "SCORE 940",
+    "x": 324,
+    "y": 69,
+    "w": 555,
+    "h": 72,
+    "body": 93
+   },
+   {
+    "text": "Settings",
+    "x": 82,
+    "y": 2516,
+    "w": 427,
+    "h": 96,
+    "body": 93
+   }
+  ]
+ },
+ "shooter-good": {
+  "where": "pc",
+  "size": [
+   1920,
+   1080
+  ],
+  "problems": [],
+  "texts": [
+   {
+    "text": "Hull 84/100",
+    "x": 73,
+    "y": 969,
+    "w": 279,
+    "h": 43,
+    "body": 46
+   },
+   {
+    "text": "Ammo 30",
+    "x": 1500,
+    "y": 974,
+    "w": 225,
+    "h": 34,
+    "body": 46
+   }
+  ]
+ },
+ "shooter-bad": {
+  "where": "pc",
+  "size": [
+   1920,
+   1080
+  ],
+  "problems": [
+   {
+    "kind": "blind-text",
+    "text": "Hull 84/100"
+   }
+  ],
+  "texts": [
+   {
+    "text": "Hull 84/100",
+    "x": 73,
+    "y": 969,
+    "w": 279,
+    "h": 43,
+    "body": 46
+   },
+   {
+    "text": "Ammo 30",
+    "x": 1500,
+    "y": 974,
+    "w": 225,
+    "h": 34,
+    "body": 46
+   }
+  ]
+ },
+ "decoration": {
+  "where": "pc",
+  "size": [
+   1280,
+   720
+  ],
+  "problems": [],
+  "texts": []
+ }
+}
