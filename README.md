@@ -2,15 +2,17 @@
 
 [繁體中文](README.zh-TW.md)
 
-Drop in a screenshot of your game. See which text is too small, too faint, lost to colour-blind players or hidden by a phone camera.
+Drop in screenshots of your game. See which text is too small, too faint, lost to colour-blind players or hidden by a phone camera.
 
 ![The page, with four problems marked on an example game screen](docs/page.png)
 
 ## Try it
 
-Download [`squintproof.html`](squintproof.html) and open it in a browser. There is nothing to install. Then choose a screenshot, drop one on the page or paste one.
+Download [`squintproof.html`](squintproof.html) and open it in a browser. There is nothing to install. Then choose your screenshots, drop them on the page or paste one. A folder works too.
 
-Your screenshot stays on your device. The page has a security rule that blocks every connection, and a test checks that rule.
+With more than one, each screenshot shows how many problems it has, and a problem that comes back in the same place says on how many others. **Save a report** writes one file with every screenshot and its marked problems, to send to someone else.
+
+Your screenshots stay on your device. The page has a security rule that blocks every connection, and a test checks that rule.
 
 ## What it looks for
 
@@ -29,7 +31,7 @@ You can also look at the whole picture as a colour-blind player would.
 
 A program cannot always tell lettering from decoration, so every finding says **very likely**, **maybe** or **not sure**, and says why it has doubts. "Not sure" stays folded away.
 
-All text that it found has a thin outline. If it missed some, press **Mark missed text** and drag a box around it. If it is wrong, press **Not a problem**.
+All text that it found has a thin outline. If it missed some, press **Mark missed text** and drag a box around it. If it is wrong, press **Not a problem**, or **Not a problem on any of them** when other screenshots have the same.
 
 This is how it did on 100 random made-up screens, drawn after the last change to the text finder. They use fonts that it was not fitted on, and three of the five backgrounds and three of the six kinds of objects were new to it too. Many are far messier than a real game, with text that is almost invisible.
 
@@ -45,7 +47,7 @@ It found 350 of the 451 texts. The true text size was inside the range it measur
 
 ## What it cannot do
 
-- It sees one moment. If the background moves, check a few screenshots.
+- It sees one moment. If the background moves, drop in a few.
 - It does not read the words. It cannot know that text is a logo, is switched off on purpose or does not matter.
 - Handwriting, tilted text, single letters and letters full of texture are often missed.
 - For phones it checks text only, not buttons or icons.
@@ -53,7 +55,7 @@ It found 350 of the 451 texts. The true text size was inside the range it measur
 - Colour blindness is shown at full strength. Most colour-blind people see more than that.
 - No findings does not mean that everyone can read your game. Ask players too.
 
-**No person has tried the page by hand yet.** The tests run it in real Chromium at computer and phone widths. Firefox, Safari and real phones have not been tried.
+**No person has tried the page by hand yet.** The tests run it in real Chromium at computer and phone widths. Dropping a whole folder is not covered by them. Firefox, Safari and real phones have not been tried.
 
 ## How it works
 
