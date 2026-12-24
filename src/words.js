@@ -10,14 +10,14 @@ const eyes = (lang, views) => views.map((v) => EYES[lang][v]).join(lang === 'zh'
 export const WORDS = {
   en: {
     other: '中文',
-    lead: 'Drop in a game screenshot. See which text is too small, too faint, lost to colour-blind players or hidden by a phone camera.',
+    lead: 'Drop in your game screenshots. See which text is too small, too faint, lost to colour-blind players or hidden by a phone camera.',
     pick: 'Choose screenshots', drop: 'or drop them on the page, a whole folder too, or paste one',
     total: (bad, all) => (all === 1 ? (bad ? 'Something to look at' : 'Nothing stands out') : bad ? `${bad} of ${all} screenshots have something to look at` : `Nothing stands out in ${all} screenshots`),
     looking: (k, all) => `Looking at screenshot ${k} of ${all}…`,
     also: (k) => `Also on ${k} other screenshot${k === 1 ? '' : 's'}.`, hideAll: 'Not a problem on any of them',
     remove: (name) => `Remove ${name}`, pasted: (k) => `Pasted ${k}`, badge: (k) => `${k} to look at`, report: 'Save a report', clearAll: 'Remove all',
     skipped: (list) => `Could not be opened as a picture: ${list}`,
-    private: 'The picture stays on your device. The page is locked so that it cannot connect to anything.',
+    private: 'Your pictures stay on your device. The page is locked so that it cannot connect to anything.',
     sample: 'This is a made-up example with four planted problems.',
     where: 'Played on', eyes: 'See it as', draw: 'Mark missed text', drawing: 'Drag a box around the text',
     tv: 'TV', pc: 'Computer monitor', plain: 'Phone without a cut-out',
@@ -48,7 +48,7 @@ export const WORDS = {
   },
   zh: {
     other: 'English',
-    lead: '丟一張遊戲截圖進來，看哪些字太小、顏色太淡、色盲玩家看不清楚，或被手機鏡頭擋住。',
+    lead: '把遊戲截圖丟進來，看哪些字太小、顏色太淡、色盲玩家看不清楚，或被手機鏡頭擋住。',
     pick: '選截圖', drop: '也可以把圖或整個資料夾拖到頁面上，或直接貼上一張',
     total: (bad, all) => (all === 1 ? (bad ? '有地方要看一下' : '沒有看到明顯的問題') : bad ? `${all} 張截圖裡，有 ${bad} 張要看一下` : `${all} 張截圖都沒有看到明顯的問題`),
     looking: (k, all) => `正在看第 ${k} 張，共 ${all} 張…`,
