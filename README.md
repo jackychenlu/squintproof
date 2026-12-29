@@ -1,12 +1,36 @@
-# squintproof
+<div align="center">
 
-[繁體中文](README.zh-TW.md)
+<h1>squintproof 👀</h1>
 
-Drop in screenshots of your game. See which text is too small, too faint, lost to colour-blind players or hidden by a phone camera.
+<p align="center">
+  <img src="https://img.shields.io/badge/install-nothing-4ec97b?style=for-the-badge" alt="install: nothing">
+  <img src="https://img.shields.io/badge/runs-offline%2C%20in%20your%20browser-1f6feb?style=for-the-badge" alt="runs: offline, in your browser">
+  <img src="https://img.shields.io/badge/node-22%2B%20to%20build-339933?style=for-the-badge" alt="node: 22+ to build">
+  <img src="https://img.shields.io/badge/license-MIT-ff6b57?style=for-the-badge" alt="license: MIT">
+</p>
+
+<h3>English | <a href="README.zh-TW.md">繁體中文</a></h3>
+
+Drop in screenshots of your game. See which text is <b>too small</b>, <b>too faint</b>, <b>lost to colour-blind players</b> or <b>hidden by a phone camera</b>.
+
+<br>
 
 ![The page, with four problems marked on an example game screen](docs/page.png)
 
-## Try it
+</div>
+
+## Features 🎯
+
+- [x] **Finds the text by itself** in a screenshot, and outlines all of it
+- [x] **Six checks:** size, contrast, uneven background, colour blindness, look-alike shapes, phone cut-outs
+- [x] **Says how sure it is:** very likely, maybe or not sure, and why
+- [x] **Whole folders at once**, with a count of problems on each screenshot
+- [x] **See it as a colour-blind player** would
+- [x] **One report file** with every screenshot and its marked problems, to send to someone else
+- [x] **Private:** nothing leaves your device, and the page blocks every connection
+- [x] English and Traditional Chinese
+
+## Quick start 🚀
 
 Download [`squintproof.html`](squintproof.html) and open it in a browser. There is nothing to install. Then choose your screenshots, drop them on the page or paste one. A folder works too.
 
@@ -14,7 +38,21 @@ With more than one, each screenshot shows how many problems it has, and a proble
 
 Your screenshots stay on your device. The page has a security rule that blocks every connection, and a test checks that rule.
 
-## What it looks for
+## Many screenshots at once 📺
+
+![Four screenshots in a row. The first one, a phone game, has a score hidden behind the camera cut-out](docs/many.png)
+
+Here a phone is chosen under **Played on**. The page draws the camera cut-out and the safe area over the screenshot, and finds that the score sits right behind the camera.
+
+| Control | What it does |
+| :-- | :-- |
+| **Played on** | Monitor, TV, four sizes of iPhone, Android with a camera hole, or a phone without a cut-out |
+| **See it as** | Full colour vision, or red-, green- or blue-blind |
+| **Mark missed text** | Drag a box around text that it did not find |
+| **Not a problem** | Hides a finding that is wrong or does not matter |
+| **Save a report** | Writes one file with all screenshots and findings |
+
+## What it looks for 🔍
 
 | Finding | When it speaks up |
 | :-- | :-- |
@@ -27,7 +65,21 @@ Your screenshots stay on your device. The page has a security rule that blocks e
 
 You can also look at the whole picture as a colour-blind player would.
 
-## How sure is it?
+## How it works 🧭
+
+```mermaid
+flowchart LR
+    A["Your screenshot"] --> B["Find patches that stand out<br>at any brightness"]
+    B --> C["Join the ones that<br>line up like letters"]
+    C --> D["Tiny neural network:<br>is this text?"]
+    D --> E["Measure height<br>and contrast"]
+    E --> F["Compare with<br>the guidelines"]
+    F --> G["Findings, each with<br>how sure it is"]
+```
+
+The network has 10 nodes, lives inside the page and learned only from pictures that this project drew. Nothing is sent to a server.
+
+## How sure is it? 📊
 
 A program cannot always tell lettering from decoration, so every finding says **very likely**, **maybe** or **not sure**, and says why it has doubts. "Not sure" stays folded away.
 
@@ -45,7 +97,7 @@ It found 350 of the 451 texts. The true text size was inside the range it measur
 
 **These are drawings, not real games.** It was also tried by eye on six pictures from other small projects, where it missed parts of small text and once took a row of buttons for a word. It has not been measured on commercial games.
 
-## What it cannot do
+## What it cannot do ⚠️
 
 - It sees one moment. If the background moves, drop in a few.
 - It does not read the words. It cannot know that text is a logo, is switched off on purpose or does not matter.
@@ -57,30 +109,51 @@ It found 350 of the 451 texts. The true text size was inside the range it measur
 
 **No person has tried the page by hand yet.** The tests run it in real Chromium at computer and phone widths. Dropping a whole folder is not covered by them. Firefox, Safari and real phones have not been tried.
 
-## How it works
+The second picture above was taken in headless Chromium 158 on Linux.
 
-The page looks for patches that stand out from their surroundings at any brightness, joins those that line up like letters, and asks a very small neural network whether the result looks like writing. The network has 10 nodes, is part of the page and was fitted only on drawings from this repository. Then it measures height and contrast from the pixels.
+## Questions 🤔
 
-## Working on it
+### ❓ It marked something that is not text
 
-```sh
+Press **Not a problem**. If the same thing is on other screenshots, **Not a problem on any of them** clears them all.
+
+### ❓ It missed some text
+
+Press **Mark missed text** and drag a box around it. Then it is measured like the rest.
+
+### ❓ Which numbers does it use?
+
+The Xbox accessibility guidelines for size and contrast. The links are in the table under [What it looks for](#what-it-looks-for-).
+
+## Development 🛠️
+
+```shell
+git clone https://github.com/jackychenlu/squintproof.git
+cd squintproof
 npm install
 npm test
-npm run build
+npm run build      # writes squintproof.html
 ```
 
-`npm run build` writes `squintproof.html`, and `npm run dev` shows the page at http://localhost:8080. `npm run shots` draws the test screenshots again. `npm run fit` fits the text finder again. It needs the DejaVu, Liberation and WenQuanYi Zen Hei fonts on your system.
+| Command | What it does |
+| :-- | :-- |
+| `npm run dev` | Shows the page at http://localhost:8080 |
+| `npm run shots` | Draws the test screenshots again |
+| `npm run fit` | Tunes the text finder again. Needs the DejaVu, Liberation and WenQuanYi Zen Hei fonts |
+| `npm run score` | Repeats the measurement under [How sure is it?](#how-sure-is-it-) |
 
 The tests check 12 drawn screenshots with known problems or none, fresh random screens, the measuring itself and the finished page.
 
-## Similar tools
+## Similar tools 🧰
 
 - [Chroma](https://github.com/ubisoft/Chroma) by Ubisoft shows a running game as colour-blind players see it, on Windows.
 - [Fonttik](https://github.com/electronicarts/fonttik) by EA checks text size and contrast from the command line.
 - [IRIS](https://github.com/electronicarts/IRIS) by EA checks videos for flashes that can cause seizures. This page does not check that.
 
-## Credits
+## License 📝
 
 The code and all pictures are original. The pictures use the [Rubik](https://fonts.google.com/specimen/Rubik) and [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) fonts, under the SIL Open Font License. The colour-blind views use the numbers from Machado, Oliveira and Fernandes (2009). Safe areas come from [Use Your Loaf](https://useyourloaf.com/blog/iphone-17-screen-sizes/).
 
 MIT licence.
+
+See [LICENSE](LICENSE).
